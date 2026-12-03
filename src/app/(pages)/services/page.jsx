@@ -65,12 +65,7 @@ export default function ServicesPage() {
         <div className="max-w-[1200px] mx-auto px-4 md:px-8">
           
           {/* Header Section */}
-          <motion.div 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mb-24 max-w-2xl"
-          >
+          <div className="mb-24 max-w-2xl">
             <span className="text-xs font-semibold text-secondary tracking-[0.2em] uppercase">What I Deliver</span>
             <h1 className="font-light text-primary mt-4 leading-tight text-4xl md:text-5xl lg:text-6xl font-serif">
               AI Capabilities &amp; Engagement
@@ -78,14 +73,14 @@ export default function ServicesPage() {
             <p className="mt-6 text-secondary font-light text-lg leading-relaxed">
               End-to-end engineering across Agentic AI orchestration, Enterprise RAG pipelines, computer vision research, data analytics, and scalable FastAPI backends.
             </p>
-          </motion.div>
+          </div>
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
             {services.map((service, index) => (
               <motion.div 
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 32, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={index < 3 || shouldReduceMotion ? false : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-70px" }}
                 transition={{ duration: 0.8, delay: index * 0.1, ease: EASE }}
                 key={index} 

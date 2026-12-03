@@ -80,12 +80,7 @@ export default function ContactPage() {
         <div className="max-w-[1200px] mx-auto px-4 md:px-8">
 
           {/* Header Section */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mb-16 max-w-2xl"
-          >
+          <div className="mb-16 max-w-2xl">
             <span className="text-xs font-semibold text-secondary tracking-[0.2em] uppercase">Get In Touch</span>
             <h1 className="font-light text-primary mt-4 leading-tight text-4xl md:text-5xl lg:text-6xl font-serif">
               Let's build something<br />impactful together.
@@ -93,16 +88,11 @@ export default function ContactPage() {
             <p className="mt-6 text-secondary font-light text-lg leading-relaxed">
               Looking for an AI Engineer, Data Analyst, or ML collaborator? Drop me a message below or reach out directly via email or phone.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             {/* Contact Details */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, x: -24, filter: "blur(4px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-              className="lg:col-span-4 space-y-8"
-            >
+            <div className="lg:col-span-4 space-y-8">
               <a href={`mailto:${site.email}`} className="block group border-t border-outline-variant pt-6">
                 <div className="flex items-center gap-4 mb-2">
                   <Mail className="text-primary w-5 h-5" />
@@ -134,15 +124,10 @@ export default function ContactPage() {
                 </div>
                 <p className="text-secondary font-light pl-9 group-hover:text-primary transition-colors">{site.location} (Remote Worldwide)</p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Form */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 24, filter: "blur(6px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-              className="lg:col-span-8 relative"
-            >
+            <div className="lg:col-span-8 relative">
               <div className="bg-surface-container-low rounded-3xl p-8 md:p-12 border border-outline-variant/50 shadow-2xl relative overflow-hidden">
                 <AnimatePresence mode="wait">
                   {status.type === "success" ? (
@@ -180,7 +165,7 @@ export default function ContactPage() {
                   ) : (
                     <motion.form 
                       key="form"
-                      initial={{ opacity: 0 }}
+                      initial={false}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       onSubmit={handleSubmit} 
@@ -299,7 +284,7 @@ export default function ContactPage() {
                   )}
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </main>

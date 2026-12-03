@@ -145,7 +145,6 @@ export function TestimonialsSection() {
                     alt={active.name}
                     fill
                     sizes="(max-width: 900px) 100vw, 33vw"
-                    priority
                     className="object-cover object-center"
                   />
                 </motion.div>

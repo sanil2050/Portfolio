@@ -31,12 +31,7 @@ export default function AboutPage() {
         <div className="max-w-[1200px] mx-auto px-4 md:px-8">
           
           {/* Header Section */}
-          <motion.div 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mb-20 max-w-2xl"
-          >
+          <div className="mb-20 max-w-2xl">
             <span className="text-xs font-semibold text-secondary tracking-[0.2em] uppercase">Behind the Code</span>
             <h1 className="font-light text-primary mt-4 leading-tight text-4xl md:text-5xl lg:text-6xl font-serif">
               {site.about.title}
@@ -73,7 +68,7 @@ export default function AboutPage() {
                 <span>View Resume</span>
               </motion.a>
             </div>
-          </motion.div>
+          </div>
 
           {/* About & What I Do */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">

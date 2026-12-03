@@ -20,12 +20,7 @@ export default function ProjectsPage() {
         <div className="max-w-[1200px] mx-auto px-4 md:px-8">
           
           {/* Header */}
-          <motion.div 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mb-20 max-w-2xl"
-          >
+          <div className="mb-20 max-w-2xl">
             <span className="text-xs font-semibold text-white/40 tracking-[0.2em] uppercase">Selected Works</span>
             <h1 className="font-light text-white mt-4 leading-tight text-4xl md:text-5xl lg:text-6xl font-serif">
               Crafted with purpose.
@@ -33,20 +28,14 @@ export default function ProjectsPage() {
             <p className="mt-6 text-white/50 font-light text-lg leading-relaxed">
               A collection of Agentic AI systems, Enterprise &amp; Hybrid RAG platforms, computer vision benchmarks, and machine learning pipelines built for real-world reliability and rapid impact.
             </p>
-          </motion.div>
+          </div>
 
           {/* Project Grid */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 justify-items-center items-start"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 justify-items-center items-start">
             {projects.map((project, index) => (
-              <BookmarkProjectCard key={project.title} project={project} index={index} />
+              <BookmarkProjectCard key={project.title} project={project} index={index} eager={index < 3} />
             ))}
-          </motion.div>
+          </div>
 
           {/* Bottom CTA */}
           <motion.div 

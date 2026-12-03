@@ -48,21 +48,24 @@ export function HeroSection() {
         <div className="relative w-full max-w-[1200px] mx-auto rounded-[20px] overflow-hidden flex items-center justify-center min-h-[600px] pt-16 pb-20 isolate">
           <motion.div
             style={{ y: yBg }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 w-full h-[120%] -top-[10%] will-change-transform transform-gpu"
           >
+            <img
+              src="/images/hero-poster.jpg"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover scale-125 object-center transform-gpu"
+            />
             <video
               ref={videoRef}
-              autoPlay
               loop
               muted
               playsInline
-              preload="auto"
-              poster="/images/hero-poster.jpg"
+              preload="none"
               aria-hidden="true"
-              className="w-full h-full object-cover scale-125 object-center transform-gpu"
+              className="relative w-full h-full object-cover scale-125 object-center transform-gpu bg-transparent"
             >
               <source src="/videos/hero-bg.mp4" type="video/mp4" />
             </video>
@@ -73,26 +76,17 @@ export function HeroSection() {
             style={{ y: yText, opacity: opacityText }}
             className="relative z-10 w-full px-4 md:px-8 text-center flex flex-col items-center will-change-transform transform-gpu"
           >
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-3"
-            >
+            <div className="mb-3">
               <PuffyOrbText
                 text="Portfolio"
                 letterToReplace="o"
                 style={{ fontSize: "clamp(2.8rem, 8.5vw, 6.25rem)" }}
               />
-            </motion.div>
+            </div>
             <div className="w-full mb-7">
               <SanilKineticHero />
             </div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div>
               <Link href={site.hero.primaryCta.href}>
                 <motion.button
                   whileHover={{ scale: 1.05, backgroundColor: "var(--color-primary)", color: "var(--color-on-primary)" }}
@@ -102,14 +96,11 @@ export function HeroSection() {
                   {site.hero.primaryCta.label}
                 </motion.button>
               </Link>
-            </motion.div>
+            </div>
           </motion.div>
 
           <motion.div
             style={{ opacity: opacityText }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
           >
             <motion.div

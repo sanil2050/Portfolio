@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import Image from "next/image"
 
-export function BookmarkProjectCard({ project, index }) {
+export function BookmarkProjectCard({ project, index, eager = false }) {
   const [isHovered, setIsHovered] = useState(false)
   const shouldReduceMotion = useReducedMotion()
 
@@ -24,8 +24,8 @@ export function BookmarkProjectCard({ project, index }) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 32, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={eager || shouldReduceMotion ? false : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -6 }}

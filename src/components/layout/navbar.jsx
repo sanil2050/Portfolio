@@ -12,10 +12,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <nav
       className="bg-surface/95 border-b border-outline-variant w-full sticky top-0 z-50"
     >
       <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-[1200px] mx-auto">
@@ -103,6 +100,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   )
 }

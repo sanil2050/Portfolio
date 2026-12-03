@@ -575,7 +575,7 @@ export function SanilKineticHero() {
             <span
               className="kinetic-mask inline-flex items-center ml-[0.06em]"
               style={{ animationDelay: "920ms" }}
-              aria-label="period"
+              aria-hidden="true"
             >
               <span
                 className="terminal-dot inline-block rounded-full"
@@ -587,6 +587,7 @@ export function SanilKineticHero() {
                 }}
               />
             </span>
+            <span className="sr-only">.</span>
           </span>
         </span>
       </h1>
